@@ -4,8 +4,11 @@ USE aerocesde
 
 CREATE TABLE puerta(
 idPuerta INT PRIMARY KEY IDENTITY(1,1),
-nombrePuerta VARCHAR(20) NOT NULL UNIQUE
+nombrePuerta VARCHAR(20)
 );
+
+ALTER TABLE
+ADD CON 
 
 CREATE TABLE destino(
 idDestino INT PRIMARY KEY IDENTITY(1,1),
@@ -50,6 +53,8 @@ INSERT INTO destino (nombreDestino) VALUES
 ('Bogotá'), ('Medellín'), ('Cali'), ('Cartagena'), ('Santa Marta'), ('Barranquilla'),
 ('Pereira'), ('Bucaramanga'), ('Cúcuta'), ('Leticia'), ('San Andrés'), ('Pasto'),
 ('Manizales'), ('Armenia'), ('Montería');
+
+
 
 INSERT INTO pasajero (documento, nombre, correo) VALUES
 ('1023456789', 'Carlos Sanchez', 'carlos.sanchez@email.com'),
@@ -121,3 +126,42 @@ INSERT INTO vuelo (nombreVuelo, tipoAvion, destino, pasajero, puerta, fecha) VAL
 ('AV9421', 'Boeing 787', 12, 13, 13, '2025-10-11'),
 ('LA4105', 'Airbus A320', 13, 14, 14, '2025-10-12'),
 ('VH5539', 'Airbus A320neo', 14, 15, 15, '2025-10-13');
+
+
+SELECT *
+FROM vuelo
+WHERE fecha = '2025-09-16' AND puerta=1
+
+SELECT *
+FROM puerta
+WHERE nombrePuerta = 'A1'
+
+
+SELECT v.nombreVuelo,v.fecha, p.nombrePuerta
+FROM vuelo v
+INNER JOIN puerta p
+ON v.puerta = p.idPuerta
+WHERE   puerta=10
+
+UPDATE vuelo
+SET puerta = 10
+WHERE fecha = '2025-09-16' AND puerta=1
+
+
+DELETE vuelo
+WHERE destino=3
+
+SELECT *
+FROM VUELO
+WHERE destino=3
+
+SELECT v.nombreVuelo, d.nombreDestino
+FROM vuelo v
+INNER JOIN destino d
+ON v.destino = d.idDestino
+WHERE destino=3
+
+SELECT * 
+FROM destino
+
+
